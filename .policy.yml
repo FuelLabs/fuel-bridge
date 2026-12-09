@@ -1,0 +1,27 @@
+# policy for this repo
+approval_defaults:
+  options:
+    allow_non_author_contributor: true
+
+policy:
+  approval:
+    - and:
+      - the em team has approved
+      - an onchain engineer has approved
+  disapproval:
+    # any disapproval from EMs will prevent merge until resolved
+    requires:
+      teams:
+        - "FuelLabs/engineering-managers"
+
+approval_rules:
+  - name: the em team has approved
+    requires:
+      count: 1
+      teams:
+        - "FuelLabs/engineering-managers"
+  - name: an onchain engineer has approved
+    requires:
+      count: 1
+      teams:
+        - "FuelLabs/onchain"
