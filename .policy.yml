@@ -6,10 +6,8 @@ approval_defaults:
 policy:
   approval:
     - and:
-      - the em team approved a sensitive file change
-      - or:
-        - the em team has approved
-        - an onchain engineer has approved
+      - the em team has approved
+      - an onchain engineer has approved
   disapproval:
     # any disapproval from EMs will prevent merge until resolved
     requires:
@@ -17,15 +15,6 @@ policy:
         - "FuelLabs/engineering-managers"
 
 approval_rules:
-  - name: the em team approved a sensitive file change
-    requires:
-      count: 1
-      teams:
-        - "FuelLabs/engineering-managers"
-    if:
-      changed_files:
-        paths:
-          - "^\\.policy\\.yml$"
   - name: the em team has approved
     requires:
       count: 1
