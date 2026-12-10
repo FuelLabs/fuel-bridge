@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build-fuel-bridge:
     name: Build and Push fuel-bridge Image
-    runs-on: buildjet-4vcpu-ubuntu-2204
+    runs-on: ubuntu-latest
     if: |
       (github.event_name == 'release' && github.event.action == 'published') ||
       github.ref == 'refs/heads/main' || github.event_name == 'pull_request'

@@ -56,7 +56,7 @@ jobs:
       - run: pnpm changeset:check
 
   validate:
-    runs-on: buildjet-4vcpu-ubuntu-2204
+    runs-on: ubuntu-latest
     needs: audit-deps
     steps:
       - uses: actions/checkout@v3
